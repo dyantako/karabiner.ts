@@ -8,7 +8,7 @@ import {
   withModifier,
 } from 'karabiner.ts'
 
-const globalWindowsKey = stringToChars('afszxcvtwl');
+const globalWindowsKey = stringToChars('afszxcvtwlk');
 
 /**
  * Windows keys for 'c' are excluded for some terminals to allow ctrl+c to kill
@@ -20,8 +20,12 @@ const globalWindowsKey = stringToChars('afszxcvtwl');
  * Note to self, maybe try to just use ctrl+d on mac instead
  */
 const terminalBundles = ['com.googlecode.iterm2'];
-const browserBundles = ['com.brave.Browser', 'com.google.Chrome'];
-const jetbrainsBundles = ['com.jetbrains.rider', 'com.google.android.studio'];
+const browserBundles = ['com.brave.Browser', 'org.mozilla.firefox', 'com.google.Chrome'];
+const jetbrainsBundles = [
+  'com.jetbrains.rider',
+  'com.google.android.studio',
+  'com.jetbrains.WebStorm',
+];
 
 let rules = [
   rule('Text navigation').manipulators([
@@ -36,7 +40,7 @@ let rules = [
   rule('App launching').manipulators([
     withModifier('command')({
       1: toApp('Slack'),
-      2: toApp('Brave Browser'),
+      2: toApp('Firefox'),
       3: toApp('Visual Studio Code'),
     }),
   ]),
@@ -68,7 +72,7 @@ let rules = [
     map('return_or_enter', 'control').to('return_or_enter', 'command'),
   ]),
 
-  rule('Rider (using VSCode MacOS keymap)', ifApp(jetbrainsBundles)).manipulators(
+  rule('Jetbrains (using VSCode MacOS keymap)', ifApp(jetbrainsBundles)).manipulators(
     [
       map('p', 'control', 'shift').to('p', 'command'),
       map('tab', ['control', 'shift']).to('[', ['command', 'shift']),
